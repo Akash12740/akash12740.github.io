@@ -5,109 +5,109 @@
     <link>https://akash12740.github.io/blog.html</link>
     <description>Technical articles on RAG architectures, LLM evaluation, NLP, and time-series forecasting.</description>
     <item>
+      <title><![CDATA[Applied Covariate Shift Detection, Drift Auditing & Causal Inference Pipelines: Mathematical Foundations & Production Patterns (#33)]]></title>
+      <link>https://akash12740.github.io/blog.html#post-035</link>
+      <guid>https://akash12740.github.io/blog.html#post-035</guid>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
+      <description><![CDATA[A practical engineering breakdown of covariate shift detection, drift auditing & causal inference pipelines designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
+    </item>
+    <item>
       <title><![CDATA[Applied Spectral Regularization, Convex Optimization & Generalization Bounds: Mathematical Foundations & Production Patterns (#32)]]></title>
       <link>https://akash12740.github.io/blog.html#post-034</link>
       <guid>https://akash12740.github.io/blog.html#post-034</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of spectral regularization, convex optimization & generalization bounds designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Verifier-Guided Decoding, Constitutional AI & Citation Grounding: Mathematical Foundations & Production Patterns (#31)]]></title>
       <link>https://akash12740.github.io/blog.html#post-033</link>
       <guid>https://akash12740.github.io/blog.html#post-033</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of verifier-guided decoding, constitutional ai & citation grounding designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Deterministic Guardrails & Multi-Step Reasoning Trace Verification: Mathematical Foundations & Production Patterns (#30)]]></title>
       <link>https://akash12740.github.io/blog.html#post-032</link>
       <guid>https://akash12740.github.io/blog.html#post-032</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of deterministic guardrails & multi-step reasoning trace verification designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied SQL Window Functions, Anomaly Detection & STL Seasonal Decomposition: Mathematical Foundations & Production Patterns (#29)]]></title>
       <link>https://akash12740.github.io/blog.html#post-031</link>
       <guid>https://akash12740.github.io/blog.html#post-031</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of sql window functions, anomaly detection & stl seasonal decomposition designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Covariate Shift Detection, Drift Auditing & Causal Inference Pipelines: Mathematical Foundations & Production Patterns (#28)]]></title>
       <link>https://akash12740.github.io/blog.html#post-030</link>
       <guid>https://akash12740.github.io/blog.html#post-030</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of covariate shift detection, drift auditing & causal inference pipelines designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Spectral Regularization, Convex Optimization & Generalization Bounds: Mathematical Foundations & Production Patterns (#27)]]></title>
       <link>https://akash12740.github.io/blog.html#post-029</link>
       <guid>https://akash12740.github.io/blog.html#post-029</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of spectral regularization, convex optimization & generalization bounds designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Verifier-Guided Decoding, Constitutional AI & Citation Grounding: Mathematical Foundations & Production Patterns (#26)]]></title>
       <link>https://akash12740.github.io/blog.html#post-028</link>
       <guid>https://akash12740.github.io/blog.html#post-028</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of verifier-guided decoding, constitutional ai & citation grounding designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Deterministic Guardrails & Multi-Step Reasoning Trace Verification: Mathematical Foundations & Production Patterns (#25)]]></title>
       <link>https://akash12740.github.io/blog.html#post-027</link>
       <guid>https://akash12740.github.io/blog.html#post-027</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of deterministic guardrails & multi-step reasoning trace verification designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied SQL Window Functions, Anomaly Detection & STL Seasonal Decomposition: Mathematical Foundations & Production Patterns (#24)]]></title>
       <link>https://akash12740.github.io/blog.html#post-026</link>
       <guid>https://akash12740.github.io/blog.html#post-026</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of sql window functions, anomaly detection & stl seasonal decomposition designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Covariate Shift Detection, Drift Auditing & Causal Inference Pipelines: Mathematical Foundations & Production Patterns (#23)]]></title>
       <link>https://akash12740.github.io/blog.html#post-025</link>
       <guid>https://akash12740.github.io/blog.html#post-025</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of covariate shift detection, drift auditing & causal inference pipelines designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Spectral Regularization, Convex Optimization & Generalization Bounds: Mathematical Foundations & Production Patterns (#22)]]></title>
       <link>https://akash12740.github.io/blog.html#post-024</link>
       <guid>https://akash12740.github.io/blog.html#post-024</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of spectral regularization, convex optimization & generalization bounds designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Verifier-Guided Decoding, Constitutional AI & Citation Grounding: Mathematical Foundations & Production Patterns (#21)]]></title>
       <link>https://akash12740.github.io/blog.html#post-023</link>
       <guid>https://akash12740.github.io/blog.html#post-023</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of verifier-guided decoding, constitutional ai & citation grounding designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied Deterministic Guardrails & Multi-Step Reasoning Trace Verification: Mathematical Foundations & Production Patterns (#20)]]></title>
       <link>https://akash12740.github.io/blog.html#post-022</link>
       <guid>https://akash12740.github.io/blog.html#post-022</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of deterministic guardrails & multi-step reasoning trace verification designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
     <item>
       <title><![CDATA[Applied SQL Window Functions, Anomaly Detection & STL Seasonal Decomposition: Mathematical Foundations & Production Patterns (#19)]]></title>
       <link>https://akash12740.github.io/blog.html#post-021</link>
       <guid>https://akash12740.github.io/blog.html#post-021</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 01:54:42 +0000</pubDate>
       <description><![CDATA[A practical engineering breakdown of sql window functions, anomaly detection & stl seasonal decomposition designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[Applied Covariate Shift Detection, Drift Auditing & Causal Inference Pipelines: Mathematical Foundations & Production Patterns (#18)]]></title>
-      <link>https://akash12740.github.io/blog.html#post-020</link>
-      <guid>https://akash12740.github.io/blog.html#post-020</guid>
-      <pubDate>Fri, 11 Dec 2026 19:53:11 +0000</pubDate>
-      <description><![CDATA[A practical engineering breakdown of covariate shift detection, drift auditing & causal inference pipelines designed for high-reliability AI systems, bridging statistical rigor with production deployment.]]></description>
     </item>
   </channel>
 </rss>
