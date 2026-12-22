@@ -56,6 +56,9 @@ Welcome to the source repository for **[https://akash12740.github.io](https://ak
 | **🏠 Main Portfolio** | **[akash12740.github.io](https://akash12740.github.io)** | 60-Second Executive Brief, Live AI Playgrounds, Math Lab, Playable Math Games, Benchmarks & Experience |
 | **📚 Engineering Blog** | **[akash12740.github.io/blog.html](https://akash12740.github.io/blog.html)** | Searchable, topic-filtered articles on AI, ML, Data Science, Data Analytics & LLMs with BibTeX citations |
 | **🤗 Live RAG Engine** | **[Hugging Face Space](https://huggingface.co/spaces/Akash12740/rag-document-qa-demo)** | Zero-latency interactive document Q&A with semantic chunking, cosine similarity gates & citations |
+| **🛠️ AI Consulting** | **[akash12740.github.io/services.html](https://akash12740.github.io/services.html)** | RAG, LLM evaluation, NLP and forecasting service overview |
+| **🚀 Projects** | **[akash12740.github.io/projects.html](https://akash12740.github.io/projects.html)** | Selected AI/ML and backend project work |
+| **🎓 Tutoring** | **[akash12740.github.io/tutoring.html](https://akash12740.github.io/tutoring.html)** | 1-on-1 online learning and trial class details |
 | **📄 Capabilities Sheet** | **[akash12740.github.io/capabilities.html](https://akash12740.github.io/capabilities.html)** | Printable 1-page consulting & AI/ML engineering capabilities deck |
 | **📡 RSS Syndication** | **[akash12740.github.io/rss.xml](https://akash12740.github.io/rss.xml)** | Auto-updated XML feed for Substack, LinkedIn automation & RSS readers |
 
