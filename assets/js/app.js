@@ -62,15 +62,15 @@ function switchAudience(mode, btn) {
 
   if (mode === 'tutor') {
     pill.textContent = '1-ON-1 ONLINE SCHOOL TUTOR • GRADES 1–12 WORLDWIDE';
-    desc.innerHTML = 'Patient, concept-first 1-on-1 online lessons in <strong>Mathematics, Science & English</strong> for students across the <strong>US, UK, EU, Middle East, India & APAC</strong> (Common Core, IGCSE, IB, CBSE & Olympiads) taught by a <strong>BITS Pilani Mathematics graduate</strong>.';
+    desc.innerHTML = 'Personalized, concept-first online lessons in <strong>Mathematics, Science & English</strong>, led by a <strong>BITS Pilani Mathematics graduate</strong>. Explore the teaching approach, curriculum coverage and trial-class details on the tutoring page.';
     ctas.innerHTML = `
       <button type="button" onclick="openTuitionDemoPopup()" class="btn btn-primary">🎓 Book Free 20-Min Trial Class</button>
       <a href="tutoring.html" class="btn btn-purple">View Fees & Country Timezones →</a>
       <a href="labs.html#math-games" class="btn btn-glass">🎲 Try Free Math Games</a>
     `;
   } else {
-    pill.textContent = 'GLOBAL FREELANCE AI/ML CONSULTANT • US / EU / APAC';
-    desc.innerHTML = 'I studied Mathematics at <strong>BITS Pilani</strong> and build trustworthy AI systems. From <strong>citation-grounded RAG assistants that eliminate hallucinations</strong> to <strong>LLM reasoning audits and forecasting pipelines</strong>, I turn complex data into reliable products.';
+    pill.textContent = 'AI/ML ENGINEERING • WORLDWIDE';
+    desc.innerHTML = 'I’m a <strong>BITS Pilani Mathematics graduate</strong> who designs and builds practical AI/ML systems. I work across <strong>RAG, LLM evaluation, NLP and forecasting</strong>, with an emphasis on measurable testing, traceable outputs and maintainable delivery.';
     ctas.innerHTML = `
       <a href="https://cal.com/akash-saini-12740/15min" target="_blank" rel="noopener" class="btn btn-primary">Book Free 15-Min Project Call ↗</a>
       <a href="#services" class="btn btn-purple">View Freelance Sprints 🚀</a>
@@ -1021,6 +1021,7 @@ document.addEventListener('keydown', (e) => {
 
 // Interactive Floating Math Symbols & Hoverable Geometry
 function initPlayfulMathCanvas() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = document.getElementById('neural-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -1187,7 +1188,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const typedEl = document.getElementById('typed-text');
   if (typedEl) {
-    const roles = ["AI & Machine Learning Engineer", "LLM Evaluation & RAG Specialist", "BITS Pilani Mathematics Graduate", "1-on-1 Math, Science & English Educator"];
+    const roles = ["AI & Machine Learning Engineer", "RAG & LLM Evaluation Builder", "BITS Pilani Mathematics Graduate", "1-on-1 Mathematics & Science Educator"];
     let r = 0, c = 0, del = false;
     (function loop() {
       const cur = roles[r];
