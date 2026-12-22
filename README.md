@@ -148,3 +148,26 @@ Built with mathematical rigor by Akash Saini • Integrated M.Sc. Mathematics, B
 Open `/admin.html` on the published site for the local-first Control Center. It includes six deterministic, API-free browser agents for website/SEO checks, content and lesson drafts, lead organization, and frontend checks. Tasks, drafts, and lead records are stored in the current browser's local storage and can be exported as JSON. The dashboard does not push code or publish content.
 
 **Security note:** GitHub Pages serves static public files. The role selector is a UI preview only, not authentication or authorization. Do not store sensitive enquiries or credentials in this dashboard. Secure multi-user roles and private records require a trusted backend and server-enforced access controls.
+
+### Main Agent and specialist subagents
+
+The dashboard now has a parent orchestrator called **Akash Orchestrator (Main Agent)**. Its responsibilities are:
+
+1. **Interpret** the instruction using a transparent keyword/intent routing table.
+2. **Plan** an ordered list of specialist tasks and explain why each subagent was selected.
+3. **Delegate** each task to a registered capability handler.
+4. **Supervise** sequential execution, recording completed, review-needed, failed or unavailable results.
+5. **Synthesize** a final run report and append each child result to the local task history.
+
+The orchestration implementation is in `assets/js/agent-system.js`. It exports `window.AkashAgentSystem` with `plan(command)` and `execute(command, handlers, emit)`. The UI and capability handlers are in `assets/js/admin.js`.
+
+**Subagent responsibilities and current implementations:**
+
+- **Website Manager** (`siteAudit`): fetches the known same-origin HTML pages and reports HTTP availability.
+- **SEO Auditor** (`seoAudit`): parses the homepage and checks title, meta description, H1, canonical tag and image alt attributes.
+- **Content Creator** (`makeContentDraft`): produces structured blog, project or social drafts and saves them in browser local storage.
+- **Lead Organizer** (`leadReview`): counts local lead statuses and summarizes active/new leads.
+- **Developer Agent** (`devAudit`): checks local browser capabilities, storage and dashboard asset readiness.
+- **Math & AI Educator** (`makeLessonDraft`): creates a lesson structure with objectives, pacing and formative assessment prompts.
+
+This is a deterministic, API-free multi-agent workflow, not an LLM. It does not independently reason beyond the routing and templates, and it does not publish, commit code, send messages or access private external services. Outputs should be reviewed by a person. Browser local storage is device-local and not shared between teammates.
