@@ -73,7 +73,7 @@ function switchAudience(mode, btn) {
     desc.innerHTML = 'I’m a <strong>BITS Pilani Mathematics graduate</strong> who designs and builds practical AI/ML systems. I work across <strong>RAG, LLM evaluation, NLP and forecasting</strong>, with an emphasis on measurable testing, traceable outputs and maintainable delivery.';
     ctas.innerHTML = `
       <a href="https://cal.com/akash-saini-12740/15min" target="_blank" rel="noopener" class="btn btn-primary">Book Free 15-Min Project Call ↗</a>
-      <a href="#services" class="btn btn-purple">View Freelance Sprints 🚀</a>
+      <a href="services.html" class="btn btn-purple">Explore AI Consulting ↗</a>
       <a href="labs.html" class="btn btn-glass">🧪 Live AI & Math Labs</a>
       <a href="resume_AkashSaini.pdf" target="_blank" rel="noopener" class="btn btn-glass">Resume.pdf ↓</a>
     `;
