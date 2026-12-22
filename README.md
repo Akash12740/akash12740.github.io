@@ -141,3 +141,10 @@ akash12740.github.io/
 ✉️ Email: aksainibits@gmail.com
 
 Built with mathematical rigor by Akash Saini • Integrated M.Sc. Mathematics, BITS Pilani
+
+
+## Akash Control Center
+
+Open `/admin.html` on the published site for the local-first Control Center. It includes six deterministic, API-free browser agents for website/SEO checks, content and lesson drafts, lead organization, and frontend checks. Tasks, drafts, and lead records are stored in the current browser's local storage and can be exported as JSON. The dashboard does not push code or publish content.
+
+**Security note:** GitHub Pages serves static public files. The role selector is a UI preview only, not authentication or authorization. Do not store sensitive enquiries or credentials in this dashboard. Secure multi-user roles and private records require a trusted backend and server-enforced access controls.
