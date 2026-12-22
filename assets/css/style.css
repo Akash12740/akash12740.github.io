@@ -718,3 +718,36 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   header::before { filter: none; }
 }
+
+
+/* Site-wide 2026 experience layer */
+:root { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+::selection { background: rgba(103,232,249,.24); color: var(--text); }
+main { min-width: 0; }
+main a:not(.btn), footer a { text-underline-offset: .2em; }
+main a:not(.btn):hover, footer a:hover { color: var(--accent); }
+section[id], [id].section-anchor { scroll-margin-top: 6rem; }
+.page-hero { padding: clamp(3rem,7vw,5.5rem) 0 2.5rem; max-width: 850px; }
+.page-hero p { color: var(--muted); max-width: 760px; font-size: 1.04rem; }
+.eyebrow { display:inline-flex; align-items:center; gap:.55rem; color:var(--accent); font:600 .74rem 'Fira Code',monospace; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.85rem; }
+.page-hero h1 { max-width: 950px; }
+.page-intro { color:var(--muted); max-width:780px; margin:-.7rem 0 1.6rem; }
+.feature-list { list-style:none; display:grid; gap:.55rem; color:var(--muted); margin:1rem 0; }
+.feature-list li::before { content:'↗'; color:var(--accent); margin-right:.6rem; }
+.link-card { display:flex; flex-direction:column; gap:.65rem; min-height:100%; }
+.link-card p { color:var(--muted); font-size:.92rem; }
+.link-card .btn { align-self:flex-start; margin-top:auto; }
+.callout { border:1px solid var(--border); border-radius:22px; padding:clamp(1.3rem,3vw,2rem); background:radial-gradient(circle at 100% 0,rgba(103,232,249,.10),transparent 22rem),var(--surface); }
+.callout h2 { margin-bottom:.6rem; }
+.site-footer-links { display:flex; justify-content:center; gap:.85rem 1.3rem; flex-wrap:wrap; margin:.75rem 0; font-family:'Inter',sans-serif; }
+.site-footer-links a { color:var(--muted); text-decoration:none; }
+.btn:focus-visible, .term-chip:focus-visible, .filter-btn:focus-visible, .audience-tab:focus-visible, .theme-btn:focus-visible, .mobile-menu-btn:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media (max-width:760px) {
+  .page-hero { padding-top:2.8rem; }
+  .page-hero h1 { font-size:clamp(2.35rem,10vw,3.6rem); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .card:hover, .btn:hover { transform:none; }
+}
