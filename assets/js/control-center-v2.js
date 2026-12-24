@@ -9,6 +9,7 @@ const id=()=>Date.now().toString(36)+'-'+(++state.sequence).toString(36);
 const now=()=>new Date().toISOString();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const specialists={
+ 'website-data':{name:'Website Data Agent',mode:'inspect'},
  'analytics-local':{name:'Analytics Agent',mode:'inspect'},
  'accessibility-local':{name:'Accessibility Agent',mode:'inspect'},
  'testing-local':{name:'Testing Agent',mode:'inspect'},
@@ -25,6 +26,9 @@ function plan(command){
  const base=window.AkashAgentSystem.plan(q);
  const steps=base.steps.map(s=>({id:s.id,name:s.name,objective:s.objective,mode:specialists[s.id]?.mode||'inspect'}));
  const add=(id,objective)=>{if(!steps.some(s=>s.id===id))steps.push({id,name:specialists[id].name,objective,mode:'inspect'})};
+ if(/website data|site data|fetch|content inventory|website content|site content|full website|website audit|site audit/.test(lower)){
+  steps.unshift({id:'website-data',name:specialists['website-data'].name,objective:'Fetch public website pages once and share the snapshot.',mode:'inspect'});
+ }
  if(/analytics|statistics|metrics/.test(lower))add('analytics-local','Summarize local workspace counts.');
  if(/accessibility|a11y/.test(lower))add('accessibility-local','Check basic homepage accessibility indicators.');
  if(/testing|test suite|functional test/.test(lower))add('testing-local','Run local read-only smoke checks.');
@@ -46,7 +50,7 @@ async function execute(command,handlers,emit=()=>{}){
     // A single bounded retry for read-only checks; never repeat draft creation.
     let value,attempts=0;
     for(;;){attempts++;try{value=await handlers[s.id]({goal:p.goal,results:results.slice(),step:s,runId:p.id});break}catch(e){if(s.mode!=='inspect'||attempts>=2)throw e;}}
-    result={agent:s.name,id:s.id,status:value?.issues?'Review needed':'Completed',summary:value?.summary||'No summary returned.',attempts,details:value};
+    result={agent:s.name,id:s.id,status:value?.issues?'Review needed':'Completed',summary:value?.summary||'No summary returned.',attempts,details:value?.pages?{pages:value.pages.map(({text,...rest})=>rest)}:value};
    }catch(e){result={agent:s.name,id:s.id,status:'Failed',summary:String(e.message||e)}}
    results.push(result);emit({type:'result',index:i,step:s,result});
   }
@@ -73,7 +77,7 @@ function refresh(){
  const pending=state.approvals.filter(a=>a.status==='Pending').length;
  el.innerHTML='<div class="cc2-stats"><div><b>'+state.history.length+'</b><small>Saved runs</small></div><div><b>'+pending+'</b><small>Pending reviews</small></div><div><b>'+(state.monitor.enabled?'On':'Off')+'</b><small>Open-tab monitoring</small></div></div>'+
  '<h2>Execution history</h2><p class="panel-copy">Last '+LIMIT+' runs on this browser. Reports are local, not shared with the team.</p>'+
- (state.history.length?state.history.map(r=>'<details class="cc2-entry"><summary>'+esc(r.goal)+' · '+esc(r.finished)+'</summary><p>'+esc(r.summary)+'</p>'+r.results.map(x=>'<p><strong>'+esc(x.agent)+'</strong> — '+esc(x.status)+' · '+esc(x.summary)+'</p>').join('')+'<button class="outline-btn" data-cc2-review="'+esc(r.id)+'">Request review</button></details>').join(''):'<p>No runs yet.</p>')+
+ (state.history.length?state.history.map(r=>'<details class="cc2-entry"><summary>'+esc(r.goal)+' · '+esc(r.finished)+'</summary><p>'+esc(r.summary)+'</p>'+r.results.map(x=>'<p><strong>'+esc(x.agent)+'</strong> — '+esc(x.status)+' · '+esc(x.summary)+'</p>'+(x.details?.pages?'<details><summary>Website page inventory</summary>'+x.details.pages.map(p=>'<p>'+esc(p.path)+' · '+esc(p.title||p.error||'')+' · '+esc(p.description||'')+'</p>').join('')+'</details>':'')).join('')+'<button class="outline-btn" data-cc2-review="'+esc(r.id)+'">Request review</button></details>').join(''):'<p>No runs yet.</p>')+
  '<h2>Approval queue</h2><p class="panel-copy">Decisions record review only; they do not publish or apply changes.</p>'+
  (state.approvals.length?state.approvals.map(a=>'<div class="cc2-entry"><strong>'+esc(a.title)+'</strong><p>'+esc(a.status)+' · '+esc(a.created)+'</p><pre>'+esc(a.notes)+'</pre>'+(a.status==='Pending'?'<button class="outline-btn" data-cc2-decision="Approved" data-id="'+esc(a.id)+'">Approve</button> <button class="outline-btn" data-cc2-decision="Rejected" data-id="'+esc(a.id)+'">Reject</button>':'')+'</div>').join(''):'<p>No reviews yet.</p>')+
  '<h2>Monitoring</h2><p class="panel-copy">Runs a read-only website, SEO and frontend check while this tab is open. Browsers may delay background timers. No alerts or checks run after closing the tab.</p><label><input type="checkbox" id="cc2-monitor" '+(state.monitor.enabled?'checked':'')+'> Enable open-tab monitoring</label><label>Interval (minutes) <select id="cc2-minutes">'+[15,30,60,120].map(n=>'<option '+(n===state.monitor.minutes?'selected':'')+'>'+n+'</option>').join('')+'</select></label><p>Last check: '+esc(state.monitor.last||'Never')+'</p>'+
