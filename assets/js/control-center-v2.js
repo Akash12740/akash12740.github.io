@@ -45,8 +45,8 @@ async function execute(command,handlers,emit=()=>{}){
     if(typeof handlers[s.id]!=='function')throw Error('No registered handler');
     // A single bounded retry for read-only checks; never repeat draft creation.
     let value,attempts=0;
-    for(;;){attempts++;try{value=await handlers[s.id]({goal:p.goal,results:results.slice(),step:s});break}catch(e){if(s.mode!=='inspect'||attempts>=2)throw e;}}
-    result={agent:s.name,id:s.id,status:value?.issues?'Review needed':'Completed',summary:value?.summary||'No summary returned.',attempts};
+    for(;;){attempts++;try{value=await handlers[s.id]({goal:p.goal,results:results.slice(),step:s,runId:p.id});break}catch(e){if(s.mode!=='inspect'||attempts>=2)throw e;}}
+    result={agent:s.name,id:s.id,status:value?.issues?'Review needed':'Completed',summary:value?.summary||'No summary returned.',attempts,details:value};
    }catch(e){result={agent:s.name,id:s.id,status:'Failed',summary:String(e.message||e)}}
    results.push(result);emit({type:'result',index:i,step:s,result});
   }
