@@ -8,7 +8,7 @@ export function normalize(rows) {
     let u; try {u=new URL(r.url)} catch {continue}
     if (u.protocol!=='https:' || seen.has(u.href)) continue;
     seen.add(u.href);
-    out.push({id:String(r.id),title:String(r.position).slice(0,250),company:String(r.company||'').slice(0,200),url:u.href,description:String(r.description||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,5000),type:/intern/i.test(r.position)?'Internship':'Job',source:'Remote OK',date:String(r.date||''),tags:Array.isArray(r.tags)?r.tags.map(String).slice(0,30):[]});
+    out.push({id:String(r.id),title:String(r.position).trim().slice(0,250),company:String(r.company||'').trim().slice(0,200),url:u.href,description:String(r.description||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,5000),type:/intern/i.test(r.position)?'Internship':'Job',source:'Remote OK',date:String(r.date||''),tags:Array.isArray(r.tags)?r.tags.map(String).slice(0,30):[]});
   }
   return out.slice(0,500);
 }
