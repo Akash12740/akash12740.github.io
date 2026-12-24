@@ -17,8 +17,23 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function stamp(){return new Date().toLocaleString()}
 function task(name,status,detail){data.tasks.unshift({name,status,detail,time:stamp()});data.tasks=data.tasks.slice(0,80);save()}
-async function siteAudit(){let results=[];for(const path of pages){try{const r=await fetch(path,{method:'GET',cache:'no-store'});results.push({path,ok:r.ok,status:r.status})}catch(e){results.push({path,ok:false,status:'Fetch blocked'})}}data.lastAudit=stamp();return{summary:results.filter(x=>x.ok).length+' / '+results.length+' pages responded successfully.',results,issues:results.filter(x=>!x.ok).length}}
-async function seoAudit(){try{const r=await fetch('index.html',{cache:'no-store'});if(!r.ok)throw Error('Homepage returned '+r.status);const doc=new DOMParser().parseFromString(await r.text(),'text/html');const checks=[['Page title',!!doc.title?.trim()],['Meta description',!!doc.querySelector('meta[name="description"]')?.content?.trim()],['Primary H1',!!doc.querySelector('h1')],['Canonical URL',!!doc.querySelector('link[rel="canonical"]')],['Image alt attributes',[...doc.images].every(i=>i.hasAttribute('alt'))]];return{summary:checks.filter(x=>x[1]).length+' / '+checks.length+' SEO checks passed on homepage.',checks,issues:checks.filter(x=>!x[1]).length}}catch(e){return{summary:'SEO audit could not complete: '+e.message,issues:1}}}
+// Shared, bounded same-origin website snapshot. No AI API is needed for inspection.
+const websiteCache=new Map();
+async function websitePage(path,scope){
+ if(!pages.includes(path))throw Error('Unknown website page');
+ const key=scope||'manual';
+ let cache=websiteCache.get(key);
+ if(!cache){cache=new Map();websiteCache.set(key,cache);if(websiteCache.size>20)websiteCache.delete(websiteCache.keys().next().value);}
+ const existing=cache.get(path);
+ if(existing&&Date.now()-existing.time<60000)return existing.promise;
+ const promise=(async()=>{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);
+ try{const response=await fetch(path,{cache:'no-cache',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status+' for '+path);
+ const html=await response.text();return {path,status:response.status,html,doc:new DOMParser().parseFromString(html,'text/html'),fetched:new Date().toISOString()};
+ }finally{clearTimeout(timer)}})();
+ cache.set(path,{time:Date.now(),promise});try{return await promise}catch(e){cache.delete(path);throw e}
+}
+async function siteAudit(context){let results=[];for(const path of pages){try{const r=await websitePage(path,context?.runId);results.push({path,ok:true,status:r.status})}catch(e){results.push({path,ok:false,status:'Fetch blocked'})}}data.lastAudit=stamp();return{summary:results.filter(x=>x.ok).length+' / '+results.length+' pages responded successfully.',results,issues:results.filter(x=>!x.ok).length}}
+async function seoAudit(context){try{const {doc}=await websitePage('index.html',context?.runId);const checks=[['Page title',!!doc.title?.trim()],['Meta description',!!doc.querySelector('meta[name="description"]')?.content?.trim()],['Primary H1',!!doc.querySelector('h1')],['Canonical URL',!!doc.querySelector('link[rel="canonical"]')],['Image alt attributes',[...doc.images].every(i=>i.hasAttribute('alt'))]];return{summary:checks.filter(x=>x[1]).length+' / '+checks.length+' SEO checks passed on homepage.',checks,issues:checks.filter(x=>!x[1]).length}}catch(e){return{summary:'SEO audit could not complete: '+e.message,issues:1}}}
 function devAudit(){const checks=[['JavaScript enabled',true],['Local storage available',(()=>{try{localStorage.setItem('__cc','1');localStorage.removeItem('__cc');return true}catch{return false}})()],['Secure context',window.isSecureContext],['Reduced-motion preference supported',!!window.matchMedia],['Dashboard stylesheet loaded',!![...document.styleSheets].find(s=>s.href?.includes('admin.css'))]];return{summary:checks.filter(x=>x[1]).length+' / '+checks.length+' browser checks passed.',checks,issues:checks.filter(x=>!x[1]).length}}
 function leadReview(){let open=data.leads.filter(x=>x.status!=='Closed').length, fresh=data.leads.filter(x=>x.status==='New').length;return{summary:data.leads.length+' local leads; '+open+' active and '+fresh+' new.',checks:[['Total leads',data.leads.length],['Active leads',open],['New leads',fresh]],issues:0}}
 function makeContentDraft(){let topic=$('#draftTopic')?.value.trim()||'A practical guide to trustworthy AI systems',type=$('#draftType')?.value||'blog';let title=topic.charAt(0).toUpperCase()+topic.slice(1);let body=type==='blog'?'# '+title+'\n\n## Why this matters\nIntroduce the problem, who it affects and the practical context.\n\n## Core concepts\nExplain the key ideas with a concise example.\n\n## Practical workflow\n1. Define the objective and constraints.\n2. Build a small, testable baseline.\n3. Evaluate with relevant metrics and edge cases.\n4. Document limitations and next steps.\n\n## Takeaways\nSummarize what readers should remember.\n\n*Add verified examples, sources and measured results before publishing.*':type==='project'?'# '+title+'\n\n## Problem\nDescribe the user need and constraints.\n\n## Approach\nExplain architecture, data, tools and design choices.\n\n## Evaluation\nAdd reproducible metrics and a clear test setup.\n\n## Limitations and next steps\nDocument trade-offs and future improvements.':'# '+title+'\n\nKey idea: explain the problem in plain language.\n\nWhat I learned: share one practical insight and one example.\n\nNext step: invite readers to explore the project or discussion.';let d={id:Date.now(),type,title,body,time:stamp()};data.drafts.unshift(d);save();return{summary:'Created and saved a '+type+' draft: '+title,checks:[['Draft saved locally',true]],issues:0}}
@@ -26,9 +41,8 @@ function makeLessonDraft(){let topic=$('#draftTopic')?.value.trim()||'Linear alg
 const subagentHandlers={'site-audit':siteAudit,'content-draft':makeContentDraft,'seo-audit':seoAudit,'lead-review':leadReview,'dev-audit':devAudit,'lesson-draft':makeLessonDraft};
 window.AkashCC2MonitorHandlers={'site-audit':siteAudit,'seo-audit':seoAudit,'dev-audit':devAudit};
 // Additional read-only specialists for Control Center 2.0.
-async function accessibilityLocal(){
- const r=await fetch('index.html',{cache:'no-store'});if(!r.ok)throw Error('Homepage unavailable');
- const d=new DOMParser().parseFromString(await r.text(),'text/html');
+async function accessibilityLocal(context){
+ const {doc:d}=await websitePage('index.html',context?.runId);
  const checks=[['Document language',!!d.documentElement.lang],['Main landmark',!!d.querySelector('main')],['Primary heading',!!d.querySelector('h1')],['Image alt attributes',[...d.images].every(i=>i.hasAttribute('alt'))],['Named links',[...d.querySelectorAll('a[href]')].every(a=>!!(a.textContent.trim()||a.getAttribute('aria-label')||a.querySelector('img[alt]:not([alt=""])')))]];
  return {summary:checks.filter(x=>x[1]).length+'/'+checks.length+' basic accessibility indicators passed; manual review still required.',checks,issues:checks.filter(x=>!x[1]).length};
 }
