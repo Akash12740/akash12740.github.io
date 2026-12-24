@@ -171,3 +171,15 @@ The orchestration implementation is in `assets/js/agent-system.js`. It exports `
 - **Math & AI Educator** (`makeLessonDraft`): creates a lesson structure with objectives, pacing and formative assessment prompts.
 
 This is a deterministic, API-free multi-agent workflow, not an LLM. It does not independently reason beyond the routing and templates, and it does not publish, commit code, send messages or access private external services. Outputs should be reviewed by a person. Browser local storage is device-local and not shared between teammates.
+
+## Control Center 2.0
+
+Open `admin.html` and choose **Main Agent** to run a command. The local orchestrator plans specialist steps, executes them sequentially, passes prior results to later handlers, retries thrown read-only errors once, and saves a consolidated report. Draft creation is not retried. Try "full website audit and report", "analytics metrics", "accessibility audit", or "functional test". Routing is deterministic keyword matching, not an LLM.
+
+The **Control Center 2.0** sidebar section contains the last 100 runs, review queue, local notes, JSON export and clear controls. Draft runs and runs with findings create review requests. Approve/reject records a decision only: it does not publish, deploy or apply changes. Drafts are saved locally by the existing content tools before review. Notes are reference only, not automatically interpreted.
+
+Additional specialists: Analytics summarizes local workspace counts (not visitor traffic); Accessibility checks basic homepage indicators (not a compliance certification); Testing runs dashboard smoke checks (not a full browser test suite); Report summarizes prior history and current delegated results. The existing Website, SEO, Developer, Lead, Content and Education specialists remain available.
+
+Optional monitoring runs read-only website, SEO and frontend checks at the selected interval **while the dashboard tab remains open**. Browser throttling can delay checks. It is disabled by default and cannot run when the tab is closed. No external notifications or background server are provided.
+
+All 2.0 state uses browser localStorage, separate from the existing dashboard data. It is not shared across devices or team members and may be lost if browser data is cleared. Do not store secrets or sensitive lead details. The role selector remains a UI preview, not authentication or authorization. Secure team access and publishing require a trusted backend; the static site remains public. No AI API, external agent service, or publishing token is used.
