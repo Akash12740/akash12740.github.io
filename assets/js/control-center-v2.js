@@ -14,6 +14,7 @@ const specialists={
  'career-interview':{name:'Interview Agent',mode:'inspect'},
  'career-followup':{name:'Follow-up Agent',mode:'inspect'},
  'career-analytics':{name:'Career Analytics Agent',mode:'inspect'},
+ 'career-discovery':{name:'Public Discovery Agent',mode:'inspect'},
  'career-match':{name:'Career Matching Agent',mode:'inspect'},
  'career-report':{name:'Career Pipeline Agent',mode:'inspect'},
  'website-data':{name:'Website Data Agent',mode:'inspect'},
@@ -43,6 +44,7 @@ function plan(command){
   add('career-readiness','Check application preparation and profile gaps.');
   add('career-analytics','Summarize career pipeline stages.');
  }
+ if(/discover|find|search|source|feed/.test(lower)&&/career|job|internship|freelanc|opportunit/.test(lower))add('career-discovery','Rank public feed postings for review.');
  if(/interview/.test(lower))add('career-interview','Prepare interview questions for saved opportunities.');
  if(/follow.?up/.test(lower))add('career-followup','Prepare follow-up drafts for review.');
  if(/analytics|statistics|metrics/.test(lower))add('analytics-local','Summarize local workspace counts.');
