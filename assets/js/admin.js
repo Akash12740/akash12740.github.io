@@ -61,6 +61,7 @@ async function websiteDataLocal(context){
  return {summary:ok.length+'/'+pages.length+' public website pages fetched; '+ok.reduce((n,x)=>n+x.headings.length,0)+' headings extracted.',issues:pages.length-ok.length,pages:results};
 }
 Object.assign(subagentHandlers,{
+ 'career-discovery':async()=>{await window.AkashCareer.loadFeed();return window.AkashCareer.discover()},
  'career-research':()=>window.AkashCareerSpecialists.research(),
  'career-readiness':()=>window.AkashCareerSpecialists.readiness(),
  'career-interview':()=>window.AkashCareerSpecialists.interview(),
