@@ -9,6 +9,7 @@ const id=()=>Date.now().toString(36)+'-'+(++state.sequence).toString(36);
 const now=()=>new Date().toISOString();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const specialists={
+ 'career-preparation':{name:'Application Draft Agent',mode:'draft'},
  'career-research':{name:'Career Research Agent',mode:'inspect'},
  'career-readiness':{name:'Application Readiness Agent',mode:'inspect'},
  'career-interview':{name:'Interview Agent',mode:'inspect'},
@@ -38,6 +39,7 @@ function plan(command){
  if(/website data|site data|fetch|content inventory|website content|site content|full website|website audit|site audit/.test(lower)){
   steps.unshift({id:'website-data',name:specialists['website-data'].name,objective:'Fetch public website pages once and share the snapshot.',mode:'inspect'});
  }
+ if(/career|job|internship|freelanc|opportunit/.test(lower)&&/discover|find|search|source|feed|autopilot|full|complete/.test(lower))add('career-discovery','Load and rank public postings before reviewing saved opportunities.');
  if(/career|job|internship|freelanc|opportunit|application/.test(lower)){add('career-match','Rank saved opportunities by verified profile keywords.');add('career-report','Summarize the local application pipeline.');}
  if(/career|job|internship|freelanc|opportunit|application/.test(lower)){
   add('career-research','Flag potential warning signals in saved postings.');
@@ -45,6 +47,7 @@ function plan(command){
   add('career-analytics','Summarize career pipeline stages.');
  }
  if(/discover|find|search|source|feed/.test(lower)&&/career|job|internship|freelanc|opportunit/.test(lower))add('career-discovery','Rank public feed postings for review.');
+ if(/(draft|prepare|tailor|cover letter|autopilot)/.test(lower)&&/career|job|internship|freelanc|opportunit|application|resume/.test(lower))steps.push({id:'career-preparation',name:specialists['career-preparation'].name,objective:'Prepare local application drafts for review; never submit.',mode:'draft'});
  if(/interview/.test(lower))add('career-interview','Prepare interview questions for saved opportunities.');
  if(/follow.?up/.test(lower))add('career-followup','Prepare follow-up drafts for review.');
  if(/analytics|statistics|metrics/.test(lower))add('analytics-local','Summarize local workspace counts.');
