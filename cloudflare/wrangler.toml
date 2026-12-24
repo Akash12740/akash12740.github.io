@@ -8,4 +8,4 @@ crons = ["0 */6 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "akash-career-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "fc29745d-0b2d-4c26-9ec1-60c613805b55"
