@@ -24,3 +24,11 @@ Provision private backend and OAuth credentials outside the repository, then imp
 - Added Node normalization tests; browser and workflow execution not yet verified. Initial feed is empty until workflow runs. GitHub Actions must be enabled and permitted to write; scheduled runs are not guaranteed. Pages deployment may require a separate workflow trigger when commits use GITHUB_TOKEN.
 - No portal login, automatic submission, Gmail sending or private backend implemented. No guarantee of 100 suitable jobs.
 - Next: run workflow, verify published feed and deployment; implement private backend and authorized integrations as documented.
+
+## Career specialist milestone
+- Added five deterministic specialists: research warning signals, application readiness, interview preparation, follow-up drafts and pipeline analytics.
+- Main Agent routes career commands to these specialists; reports are available in the career specialist desk and execution history.
+- Added regression tests and a GitHub Actions test workflow. Workflow results and live deployment have not yet been verified.
+- Warning signals are heuristics, not independent company verification. Drafts do not send messages.
+## Outstanding external dependencies
+The static site cannot provide private shared accounts, durable server-side jobs, Gmail authorization or portal submission. These require a separately provisioned backend and authorized integrations. No credentials or private mailbox contents should be committed. The complete roadmap remains incomplete until these are provisioned and tested.
