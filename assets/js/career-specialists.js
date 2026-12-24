@@ -13,5 +13,15 @@ const readiness=()=>{const s=state();const missing=['skills','summary','experien
 const interview=()=>{const list=jobs().filter(j=>j.stage==='Interview').map(j=>({title:j.title,company:j.company,questions:['Describe a relevant project and your contribution.','How would you approach a challenge in this role?','What questions do you have about the team?'],preparation:'Review the posting, prepare truthful examples and confirm interview details.'}));return {summary:list.length+' interview-stage opportunities. Prepare role-specific examples and confirm scheduling manually.',issues:false,list}};
 const followup=()=>{const list=jobs().filter(j=>j.stage==='Applied'||j.stage==='Interview').map(j=>({title:j.title,company:j.company,stage:j.stage,draft:'Hello, I am following up on the '+j.title+' opportunity'+(j.company?' at '+j.company:'')+'. Please let me know if there are any updates or further information I can provide. Thank you.'}));return {summary:list.length+' follow-up drafts prepared for review; no messages sent.',issues:false,list}};
 const analytics=()=>{const s=state();const stages={};s.jobs.forEach(j=>stages[j.stage]=(stages[j.stage]||0)+1);return {summary:s.jobs.length+' saved opportunities. '+Object.entries(stages).map(([k,v])=>k+': '+v).join(' · '),issues:false,stages}};
-window.AkashCareerSpecialists=Object.freeze({research,readiness,interview,followup,analytics});
+const api=Object.freeze({research,readiness,interview,followup,analytics});
+window.AkashCareerSpecialists=api;
+function mount(){
+ const section=document.getElementById('view-career');if(!section)return;
+ const panel=document.createElement('div');panel.className='panel';panel.innerHTML='<h2>Career specialist desk</h2><p>Local advisory reports. No messages or applications are sent.</p><div id="career-specialist-buttons"></div><pre id="career-specialist-result" style="white-space:pre-wrap"></pre>';
+ section.appendChild(panel);
+ const names={research:'Research & warning signals',readiness:'Application readiness',interview:'Interview preparation',followup:'Follow-up drafts',analytics:'Pipeline analytics'};
+ const buttons=panel.querySelector('#career-specialist-buttons');
+ for(const [key,label] of Object.entries(names)){const b=document.createElement('button');b.className='outline-btn';b.textContent=label;b.addEventListener('click',()=>{panel.querySelector('#career-specialist-result').textContent=JSON.stringify(api[key](),null,2)});buttons.appendChild(b);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
