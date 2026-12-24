@@ -1,0 +1,23 @@
+name: Career workspace tests
+on:
+  push:
+    paths:
+      - 'assets/js/career-*.js'
+      - 'assets/js/control-center-v2.js'
+      - 'assets/js/admin.js'
+      - 'scripts/refresh-career-feed.mjs'
+      - 'tests/**'
+      - '.github/workflows/career-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.mjs
+      - run: node --check assets/js/career-specialists.js && node --check assets/js/control-center-v2.js && node --check assets/js/admin.js
