@@ -54,9 +54,10 @@ async function websiteDataLocal(context){
  const results=await Promise.all(pages.map(async path=>{try{
   const page=await websitePage(path,context?.runId);
   const d=page.doc;
-  return {path,status:page.status,title:d.title.trim(),description:d.querySelector('meta[name="description"]')?.content||'',headings:[...d.querySelectorAll('h1,h2')].map(h=>h.textContent.trim()).slice(0,30),text:(d.querySelector('main')||d.body)?.textContent.replace(/\\s+/g,' ').trim().slice(0,4000)||'',fetched:page.fetched};
+  return {path,status:page.status,title:d.title.trim(),description:d.querySelector('meta[name="description"]')?.content||'',headings:[...d.querySelectorAll('h1,h2')].map(h=>h.textContent.trim()).slice(0,30),text:(d.querySelector('main')||d.body)?.textContent.replace(/\s+/g,' ').trim().slice(0,4000)||'',fetched:page.fetched};
  }catch(e){return {path,error:String(e.message||e)}}}));
  const ok=results.filter(x=>!x.error);
+ if(context?.shared)context.shared.websitePages=results;
  return {summary:ok.length+'/'+pages.length+' public website pages fetched; '+ok.reduce((n,x)=>n+x.headings.length,0)+' headings extracted.',issues:pages.length-ok.length,pages:results};
 }
 Object.assign(subagentHandlers,{'website-data':websiteDataLocal,'analytics-local':analyticsLocal,'accessibility-local':accessibilityLocal,'testing-local':testingLocal,'report-local':reportLocal});
