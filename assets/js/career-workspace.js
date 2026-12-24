@@ -13,7 +13,7 @@ const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 function url(s){try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function score(j,p=db.profile){const text=norm(j.title+' '+j.description);const terms=words(p.skills+';'+p.keywords);const hits=terms.filter(t=>text.includes(t));return {score:terms.length?Math.round(100*hits.length/terms.length):0,hits,terms:terms.length}}
 function log(action){db.log.unshift({time:new Date().toISOString(),action});db.log=db.log.slice(0,200)}
-function add(input){const link=url(input.url);if(!input.title?.trim()||!link)throw Error('A title and valid HTTP(S) URL are required.');if(db.jobs.some(j=>url(j.url)===link))throw Error('This job URL is already saved.');const j={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),title:input.title.trim(),company:String(input.company||''),url:link,description:String(input.description||''),type:input.type||'Job',stage:'Saved',created:new Date().toISOString(),notes:''};db.jobs.unshift(j);log('Saved '+j.title);save();render();return j}
+function add(input,shouldRender=true){const link=url(input.url);if(!input.title?.trim()||!link)throw Error('A title and valid HTTP(S) URL are required.');if(db.jobs.some(j=>url(j.url)===link))throw Error('This job URL is already saved.');const j={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),title:input.title.trim(),company:String(input.company||''),url:link,description:String(input.description||''),type:input.type||'Job',stage:'Saved',created:new Date().toISOString(),notes:''};db.jobs.unshift(j);log('Saved '+j.title);save();if(shouldRender)render();return j}
 function resume(j){
  const terms=words(db.profile.skills+';'+db.profile.keywords);
  const bullets=String(db.profile.experience||'').split(/\n/).map(x=>x.trim()).filter(Boolean);
@@ -26,7 +26,7 @@ const FEED_KEY='akash-public-worker-url';
 function workerUrl(){try{return localStorage.getItem(FEED_KEY)??'https://akash12740-github-io.aksainibits.workers.dev'}catch{return ''}}
 function setWorkerUrl(value){
  const v=String(value||'').trim();
- if(!v){localStorage.removeItem(FEED_KEY);return}
+ if(!v){localStorage.setItem(FEED_KEY,'');return}
  const u=new URL(v);
  if(u.protocol!=='https:'||!u.hostname.endsWith('.workers.dev')||u.username||u.password||u.port||u.pathname!=='/'||u.search||u.hash)throw Error('Enter the public https://…workers.dev origin only.');
  localStorage.setItem(FEED_KEY,u.origin);
@@ -50,7 +50,7 @@ function render(){const el=$('career-content');if(!el)return;const ranked=db.job
 function mount(){const main=document.querySelector('main'),nav=document.querySelector('.side-nav');if(!main||!nav)return;const section=document.createElement('section');section.className='view';section.id='view-career';section.innerHTML='<div class="page-heading"><div><div class="eyebrow">CAREER WORKSPACE</div><h1>Career Autopilot</h1><p>Opportunity intake, matching and application preparation.</p></div></div><div class="panel" id="career-content"></div>';main.insertBefore(section,main.querySelector('footer'));const a=document.createElement('a');a.href='#career';a.dataset.view='career';a.textContent='Career Autopilot';nav.appendChild(a);render();loadFeed();
 document.addEventListener('click',e=>{const t=e.target;try{
 if(t.id==='career-worker-save'){setWorkerUrl($('career-worker-url').value);feed=[];feedStatus='Loading public feed…';$('career-feed').innerHTML=feedMarkup();loadFeed();return}
-if(t.id==='career-save-top'){const candidates=feed.map(j=>({j,m:score(j)})).sort((a,b)=>b.m.score-a.m.score).filter(({j})=>!db.jobs.some(x=>url(x.url)===url(j.url))).slice(0,10);let count=0;for(const {j} of candidates){try{add(j);count++}catch(e){console.warn(e)}}const msg=$('career-feed-message');if(msg)msg.textContent=count+' opportunities saved for review.';return}
+if(t.id==='career-save-top'){const candidates=feed.map(j=>({j,m:score(j)})).sort((a,b)=>b.m.score-a.m.score).filter(({j})=>!db.jobs.some(x=>url(x.url)===url(j.url))).slice(0,10);let count=0;for(const {j} of candidates){try{add(j,false);count++}catch(e){console.warn(e)}}render();const msg=$('career-feed-message');if(msg)msg.textContent=count+' opportunities saved for review.';return}
 if(t.dataset.careerImport){const j=feed.find(x=>x.id===t.dataset.careerImport);if(j)add(j);return}
 if(t.id==='career-save-profile'){db.profile={skills:$('career-skills').value,keywords:$('career-keywords').value,summary:$('career-summary').value,experience:$('career-experience').value};log('Updated matching profile');save();render();return}
 if(t.id==='career-add'){add({title:$('career-title').value,company:$('career-company').value,url:$('career-url').value,type:$('career-type').value,description:$('career-description').value});return}
