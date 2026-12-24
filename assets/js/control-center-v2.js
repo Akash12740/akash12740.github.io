@@ -45,7 +45,7 @@ async function execute(command,handlers,emit=()=>{}){
     if(typeof handlers[s.id]!=='function')throw Error('No registered handler');
     // A single bounded retry for read-only checks; never repeat draft creation.
     let value,attempts=0;
-    for(;;){attempts++;try{value=await handlers[s.id]();break}catch(e){if(s.mode!=='inspect'||attempts>=2)throw e;}}
+    for(;;){attempts++;try{value=await handlers[s.id]({goal:p.goal,results:results.slice(),step:s});break}catch(e){if(s.mode!=='inspect'||attempts>=2)throw e;}}
     result={agent:s.name,id:s.id,status:value?.issues?'Review needed':'Completed',summary:value?.summary||'No summary returned.',attempts};
    }catch(e){result={agent:s.name,id:s.id,status:'Failed',summary:String(e.message||e)}}
    results.push(result);emit({type:'result',index:i,step:s,result});
@@ -54,6 +54,7 @@ async function execute(command,handlers,emit=()=>{}){
   report.summary=counts.completed+' completed · '+counts.review+' need review · '+counts.failed+' failed.';
   state.history.unshift(report);state.history=state.history.slice(0,LIMIT);
   if(counts.review||counts.failed)state.approvals.unshift({id:id(),runId:report.id,title:'Review findings: '+p.goal,created:now(),status:'Pending',notes:results.filter(r=>r.status!=='Completed').map(r=>r.agent+': '+r.summary).join('\n')});
+  if(p.steps.some(s=>s.mode==='draft')&&counts.completed) addReview(report.id);
   state.approvals=state.approvals.slice(0,LIMIT);save();refresh();emit({type:'complete',report});return report;
  }finally{busy=false;refresh()}
 }
