@@ -1,14 +1,19 @@
 # Project progress
 ## Goal
-Extend the existing Control Center with Career Autopilot: discovery, matching, tailored application materials, tracking, Gmail and authorized portal workflows.
-## Baseline
-Existing static GitHub Pages dashboard, deterministic Main Agent and local browser storage. No private backend or secure team authentication. Website data agent fetches public same-origin pages.
-## Milestones
-- [ ] Local career workspace and specialist routing
-- [ ] Job discovery, matching and application materials
-- [ ] Tracking, reviews, recovery and exports
-- [ ] Integration and deployment verification
-## Decisions
-Keep credentials and private personal data out of the public repository. Gmail connection in ChatGPT does not grant the website access. Portal submission requires authorized supported integrations and a private backend. No fabricated job listings or submission claims.
+Career Autopilot: discovery, matching, tailored application materials, tracking, Gmail and authorized portal workflows.
+## Completed
+- Local career workspace in admin dashboard, with profile, manual opportunity intake, keyword ranking, duplicate URL prevention, stages, notes, activity log and JSON export.
+- Portal search shortcuts; application draft and resume bullet ordering from verified input.
+- Main Agent career matching and pipeline report specialists.
+- Roadmap, tasks, architecture, issues, changelog and next steps documented.
+## Verification
+JavaScript syntax checks passed for career workspace, admin, agent system and control center. Local isolated tests passed for keyword matching, duplicate rejection, report and draft generation. No full browser or live deployment verification.
+## Remaining
+- Automated discovery, verification and target of 100 relevant opportunities.
+- Private backend, secure team authentication, persistent jobs and scheduling.
+- Website Gmail OAuth, inbox processing, sending, followups and portal integrations with submission receipts.
+- Research, scam and salary analysis, interview and portfolio support; end-to-end tests.
+## Decisions and blockers
+Static GitHub Pages cannot securely hold secrets or enforce authorization. ChatGPT Gmail connector is connected separately; it does not authorize the website. Gmail search found job-related mail from Shine, foundit, TimesJobs, Jooble and Naukri; these are leads, not proof of portal account access. No emails sent or applications submitted. Do not commit private mailbox data or credentials.
 ## Next step
-Implement local career workspace and wire Main Agent routing; test and commit each milestone.
+Provision private backend and OAuth credentials outside the repository, then implement authenticated server-side adapters and durable queue. See NEXT_STEPS.md and TASKS.md. Resume from this checkpoint after interruption.
