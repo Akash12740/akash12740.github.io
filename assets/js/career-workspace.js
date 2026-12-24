@@ -65,6 +65,10 @@ if(e.target.dataset.careerStage){const j=db.jobs.find(x=>x.id===e.target.dataset
 }
 function report(){return {summary:db.jobs.length+' saved opportunities; '+db.jobs.filter(j=>j.stage==='Applied').length+' marked applied manually.',issues:false}}
 function match(){const ranked=db.jobs.map(j=>({title:j.title,company:j.company,...score(j)})).sort((a,b)=>b.score-a.score);return {summary:ranked.length?ranked.slice(0,5).map(x=>x.title+' ('+x.score+'%)').join('; '):'No opportunities saved. Add postings in Career Autopilot.',issues:!ranked.length}}
-window.AkashCareer=Object.freeze({add,score,draft,resume,report,match,loadFeed,getState:()=>JSON.parse(JSON.stringify(db))});
+function discover(){
+ const ranked=feed.map(j=>({...j,match:score(j)})).sort((a,b)=>b.match.score-a.match.score).slice(0,100);
+ return {summary:ranked.length+' public postings ranked. '+feedStatus+' Verify eligibility and availability on source.',issues:!ranked.length,postings:ranked.map(j=>({title:j.title,company:j.company,url:j.url,type:j.type,score:j.match.score,source:j.source})),updated:feedStatus};
+}
+window.AkashCareer=Object.freeze({add,score,draft,resume,report,match,loadFeed,discover,getState:()=>JSON.parse(JSON.stringify(db))});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
