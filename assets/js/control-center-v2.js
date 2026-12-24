@@ -40,7 +40,7 @@ async function execute(command,handlers,emit=()=>{}){
  if(busy)throw Error('Another Main Agent run is active.');
  if(!String(command).trim())throw Error('Enter a command.');
  busy=true;
- const p=plan(command), results=[];emit({type:'plan',plan:{...p,steps:p.steps.map(s=>({...s,risk:s.mode==='draft'?'Local draft only':'Read-only'}))}});
+ const p=plan(command), results=[], shared={};emit({type:'plan',plan:{...p,steps:p.steps.map(s=>({...s,risk:s.mode==='draft'?'Local draft only':'Read-only'}))}});
  try{
   for(let i=0;i<p.steps.length;i++){
    const s=p.steps[i];emit({type:'start',index:i,step:s});
@@ -49,7 +49,7 @@ async function execute(command,handlers,emit=()=>{}){
     if(typeof handlers[s.id]!=='function')throw Error('No registered handler');
     // A single bounded retry for read-only checks; never repeat draft creation.
     let value,attempts=0;
-    for(;;){attempts++;try{value=await handlers[s.id]({goal:p.goal,results:results.slice(),step:s,runId:p.id});break}catch(e){if(s.mode!=='inspect'||attempts>=2)throw e;}}
+    for(;;){attempts++;try{value=await handlers[s.id]({goal:p.goal,results:results.slice(),step:s,runId:p.id,shared});break}catch(e){if(s.mode!=='inspect'||attempts>=2)throw e;}}
     result={agent:s.name,id:s.id,status:value?.issues?'Review needed':'Completed',summary:value?.summary||'No summary returned.',attempts,details:value?.pages?{pages:value.pages.map(({text,...rest})=>rest)}:value};
    }catch(e){result={agent:s.name,id:s.id,status:'Failed',summary:String(e.message||e)}}
    results.push(result);emit({type:'result',index:i,step:s,result});
