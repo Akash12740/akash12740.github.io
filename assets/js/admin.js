@@ -61,6 +61,12 @@ async function websiteDataLocal(context){
  return {summary:ok.length+'/'+pages.length+' public website pages fetched; '+ok.reduce((n,x)=>n+x.headings.length,0)+' headings extracted.',issues:pages.length-ok.length,pages:results};
 }
 Object.assign(subagentHandlers,{
+ 'career-preparation':()=>{
+ const career=window.AkashCareer, s=career.getState();
+ const candidates=s.jobs.filter(j=>['Review','Ready'].includes(j.stage)).map(j=>({j,score:career.score(j).score})).sort((a,b)=>b.score-a.score).slice(0,10);
+ const drafts=candidates.map(({j,score})=>({title:j.title,company:j.company,url:j.url,score,application:career.draft(j),resume:career.resume(j)}));
+ return {summary:drafts.length+' application and resume drafts prepared for review; nothing submitted.',issues:!drafts.length||!s.profile.summary||!s.profile.experience,drafts};
+ },
  'career-discovery':async()=>{await window.AkashCareer.loadFeed();return window.AkashCareer.discover()},
  'career-research':()=>window.AkashCareerSpecialists.research(),
  'career-readiness':()=>window.AkashCareerSpecialists.readiness(),
