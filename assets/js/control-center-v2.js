@@ -9,6 +9,11 @@ const id=()=>Date.now().toString(36)+'-'+(++state.sequence).toString(36);
 const now=()=>new Date().toISOString();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const specialists={
+ 'career-research':{name:'Career Research Agent',mode:'inspect'},
+ 'career-readiness':{name:'Application Readiness Agent',mode:'inspect'},
+ 'career-interview':{name:'Interview Agent',mode:'inspect'},
+ 'career-followup':{name:'Follow-up Agent',mode:'inspect'},
+ 'career-analytics':{name:'Career Analytics Agent',mode:'inspect'},
  'career-match':{name:'Career Matching Agent',mode:'inspect'},
  'career-report':{name:'Career Pipeline Agent',mode:'inspect'},
  'website-data':{name:'Website Data Agent',mode:'inspect'},
@@ -32,6 +37,13 @@ function plan(command){
   steps.unshift({id:'website-data',name:specialists['website-data'].name,objective:'Fetch public website pages once and share the snapshot.',mode:'inspect'});
  }
  if(/career|job|internship|freelanc|opportunit|application/.test(lower)){add('career-match','Rank saved opportunities by verified profile keywords.');add('career-report','Summarize the local application pipeline.');}
+ if(/career|job|internship|freelanc|opportunit|application/.test(lower)){
+  add('career-research','Flag potential warning signals in saved postings.');
+  add('career-readiness','Check application preparation and profile gaps.');
+  add('career-analytics','Summarize career pipeline stages.');
+ }
+ if(/interview/.test(lower))add('career-interview','Prepare interview questions for saved opportunities.');
+ if(/follow.?up/.test(lower))add('career-followup','Prepare follow-up drafts for review.');
  if(/analytics|statistics|metrics/.test(lower))add('analytics-local','Summarize local workspace counts.');
  if(/accessibility|a11y/.test(lower))add('accessibility-local','Check basic homepage accessibility indicators.');
  if(/testing|test suite|functional test/.test(lower))add('testing-local','Run local read-only smoke checks.');
