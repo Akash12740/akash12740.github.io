@@ -1,0 +1,11 @@
+# Tasks
+- [x] Local opportunity intake and keyword ranking
+- [x] Main Agent career matching and pipeline reporting
+- [x] Resume bullet ordering and application drafts
+- [x] Local pipeline stages, notes, duplicate URL detection and export
+- [ ] Automated discovery and verification
+- [ ] Private backend and real role-based access
+- [ ] Gmail and portal integrations
+- [ ] Scheduling, submission receipts and recovery
+- [ ] Research and interview support
+- [ ] Browser end-to-end and deployment verification
