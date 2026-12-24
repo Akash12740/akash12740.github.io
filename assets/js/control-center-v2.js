@@ -9,6 +9,10 @@ const id=()=>Date.now().toString(36)+'-'+(++state.sequence).toString(36);
 const now=()=>new Date().toISOString();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const specialists={
+ 'analytics-local':{name:'Analytics Agent',mode:'inspect'},
+ 'accessibility-local':{name:'Accessibility Agent',mode:'inspect'},
+ 'testing-local':{name:'Testing Agent',mode:'inspect'},
+ 'report-local':{name:'Report Agent',mode:'inspect'},
  'site-audit':{name:'Website Manager',mode:'inspect'},
  'seo-audit':{name:'SEO Auditor',mode:'inspect'},
  'dev-audit':{name:'Developer Agent',mode:'inspect'},
@@ -20,6 +24,11 @@ function plan(command){
  const q=String(command||'').trim(), lower=q.toLowerCase();
  const base=window.AkashAgentSystem.plan(q);
  const steps=base.steps.map(s=>({id:s.id,name:s.name,objective:s.objective,mode:specialists[s.id]?.mode||'inspect'}));
+ const add=(id,objective)=>{if(!steps.some(s=>s.id===id))steps.push({id,name:specialists[id].name,objective,mode:'inspect'})};
+ if(/analytics|statistics|metrics/.test(lower))add('analytics-local','Summarize local workspace counts.');
+ if(/accessibility|a11y/.test(lower))add('accessibility-local','Check basic homepage accessibility indicators.');
+ if(/testing|test suite|functional test/.test(lower))add('testing-local','Run local read-only smoke checks.');
+ if(/report|summary/.test(lower))add('report-local','Summarize recent execution history.');
  return {id:id(),goal:q,created:now(),steps,reason:base.reason};
 }
 function summarize(results){return {completed:results.filter(r=>r.status==='Completed').length,review:results.filter(r=>r.status==='Review needed').length,failed:results.filter(r=>r.status==='Failed').length};}
