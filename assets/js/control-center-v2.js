@@ -9,6 +9,8 @@ const id=()=>Date.now().toString(36)+'-'+(++state.sequence).toString(36);
 const now=()=>new Date().toISOString();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const specialists={
+ 'career-match':{name:'Career Matching Agent',mode:'inspect'},
+ 'career-report':{name:'Career Pipeline Agent',mode:'inspect'},
  'website-data':{name:'Website Data Agent',mode:'inspect'},
  'analytics-local':{name:'Analytics Agent',mode:'inspect'},
  'accessibility-local':{name:'Accessibility Agent',mode:'inspect'},
@@ -29,6 +31,7 @@ function plan(command){
  if(/website data|site data|fetch|content inventory|website content|site content|full website|website audit|site audit/.test(lower)){
   steps.unshift({id:'website-data',name:specialists['website-data'].name,objective:'Fetch public website pages once and share the snapshot.',mode:'inspect'});
  }
+ if(/career|job|internship|freelanc|opportunit|application/.test(lower)){add('career-match','Rank saved opportunities by verified profile keywords.');add('career-report','Summarize the local application pipeline.');}
  if(/analytics|statistics|metrics/.test(lower))add('analytics-local','Summarize local workspace counts.');
  if(/accessibility|a11y/.test(lower))add('accessibility-local','Check basic homepage accessibility indicators.');
  if(/testing|test suite|functional test/.test(lower))add('testing-local','Run local read-only smoke checks.');
