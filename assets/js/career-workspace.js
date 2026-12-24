@@ -23,7 +23,7 @@ function resume(j){
 function draft(j){const match=score(j);return 'Application draft — verify all claims before sending\n\nRole: '+j.title+'\nCompany: '+(j.company||'[Company]')+'\n\nRelevant profile summary:\n'+(db.profile.summary||'[Add your verified professional summary]')+'\n\nMatching skills to highlight (verify against your resume): '+(match.hits.join(', ')||'[No matches identified]')+'\n\nCover letter draft:\nDear Hiring Team,\nI am interested in the '+j.title+' opportunity'+(j.company?' at '+j.company:'')+'. '+(db.profile.summary||'[Add a verified summary of your experience.]')+'\n[Add a specific, truthful example relevant to the role.]\nThank you for your consideration.\n\nResume tailoring checklist:\n- Review the job description and reorder relevant verified experience.\n- Include relevant terms only where supported by your actual experience.\n- Add measurable outcomes only when verified.\n- Check contact details and export your revised resume.\n\nJob description:\n'+(j.description||'[Paste the job description]')}
 let feed=[],feedStatus='Loading public feed…';
 const FEED_KEY='akash-public-worker-url';
-function workerUrl(){try{return localStorage.getItem(FEED_KEY)||''}catch{return ''}}
+function workerUrl(){try{return localStorage.getItem(FEED_KEY)??'https://akash12740-github-io.aksainibits.workers.dev'}catch{return ''}}
 function setWorkerUrl(value){
  const v=String(value||'').trim();
  if(!v){localStorage.removeItem(FEED_KEY);return}
