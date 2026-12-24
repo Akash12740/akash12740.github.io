@@ -1,6 +1,12 @@
 name: Deploy career Worker
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-career-worker.yml'
+      - 'cloudflare/**'
+      - 'tests/career-worker.test.mjs'
 permissions:
   contents: read
 jobs:
