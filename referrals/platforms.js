@@ -90,5 +90,44 @@ export const platforms = [
     "visible": true,
     "featured": false,
     "status": "unverified"
+  },
+  {
+    "slug": "peopleperhour",
+    "name": "PeoplePerHour",
+    "url": "https://www.peopleperhour.com/site/register?rfrd=10993017.6",
+    "description": "Freelance projects and hourly services",
+    "tags": [
+      "Freelance",
+      "Remote"
+    ],
+    "visible": true,
+    "featured": false,
+    "status": "unverified"
+  },
+  {
+    "slug": "truelancer",
+    "name": "Truelancer",
+    "url": "https://www.truelancer.com/signup?utm_source=barelink&utm_medium=sharing&utm_campaign=share-tl&tl_referral=4626992",
+    "description": "Freelance projects and remote work",
+    "tags": [
+      "Freelance",
+      "Remote"
+    ],
+    "visible": true,
+    "featured": false,
+    "status": "unverified"
+  },
+  {
+    "slug": "turing",
+    "name": "Turing",
+    "url": "https://work.turing.com/r/Vqc8SSCjUu",
+    "description": "Remote developer and technical opportunities",
+    "tags": [
+      "Technology",
+      "Remote"
+    ],
+    "visible": true,
+    "featured": false,
+    "status": "unverified"
   }
 ];
