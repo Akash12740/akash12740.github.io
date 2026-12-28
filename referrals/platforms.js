@@ -129,5 +129,18 @@ export const platforms = [
     "visible": true,
     "featured": false,
     "status": "unverified"
+  },
+  {
+    "slug": "handshake",
+    "name": "Handshake",
+    "url": "https://joinhandshake.com/move-program/referral?referralCode=BEBF21&utm_source=referral",
+    "description": "Handshake Move program opportunities",
+    "tags": [
+      "Career",
+      "Remote"
+    ],
+    "visible": true,
+    "featured": false,
+    "status": "unverified"
   }
 ];
