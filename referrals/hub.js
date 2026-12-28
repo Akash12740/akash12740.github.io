@@ -1,3 +1,4 @@
+import {logActivity, mountActivityLog} from './activity-log.js';
 import {platforms} from './platforms.js';
 const worker='https://akash12740-github-io.aksainibits.workers.dev';
 let online=false, stats={clicks:[],checks:[]};
@@ -6,7 +7,7 @@ let data=structuredClone(platforms), editing=null, localChanges=false;
 try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved)){data=saved;localChanges=true;}}catch{}
 const validUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}};
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
-function save(){localChanges=true;try{localStorage.setItem(key,JSON.stringify(data));$('notice').textContent='Saved in this browser only.';}catch{$('notice').textContent='Browser storage unavailable; export to retain changes.';}}
+function save(){logActivity('Registry changed');localChanges=true;try{localStorage.setItem(key,JSON.stringify(data));$('notice').textContent='Saved in this browser only.';}catch{$('notice').textContent='Browser storage unavailable; export to retain changes.';}}
 function render(){const q=$('search').value.toLowerCase(),cat=$('category').value;const rows=data.filter(p=>p.visible&&validUrl(p.url)&&[p.name,p.description,...p.tags].join(' ').toLowerCase().includes(q)&&(!cat||p.tags.includes(cat)).sort((a,b)=>Number(b.featured)-Number(a.featured));$('cards').replaceChildren();$('count').textContent=rows.length+' platform(s)';for(const p of rows){const card=el('article',undefined,'card');card.append(el('h2',p.name),el('p',p.description));for(const t of p.tags)card.append(el('span',t,'tag'));const check=stats.checks.find(x=>x.slug===p.slug);card.append(el('p','Eligibility and referral terms unverified.'));if(check)card.append(el('small','Link check: '+check.status+' · '+check.checked_at));const actions=el('div',undefined,'actions'),a=el('a','Apply via referral ↗','primary');a.href=online&&!localChanges?worker+'/referrals/go/'+encodeURIComponent(p.slug):p.url;a.target='_blank';a.rel='noopener noreferrer sponsored';const copy=el('button','Copy link');copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.url);copy.textContent='Copied';}catch{copy.textContent='Copy unavailable';}};actions.append(a,copy);card.append(actions);$('cards').append(card);}}
 function categories(){const old=$('category').value;$('category').replaceChildren(new Option('All categories',''));for(const t of [...new Set(data.flatMap(p=>p.tags))].sort())$('category').add(new Option(t,t));$('category').value=old;}
 function reset(){editing=null;$('edit').reset();}
@@ -28,6 +29,8 @@ function renderRewards(){
  const ledger=$('ledger');ledger.replaceChildren();
  for(const item of rewards){const row=el('p',item.name+' · '+item.amount+' '+item.currency+' · '+item.status+' · '+item.date+' ');const del=el('button','Remove');del.onclick=()=>{rewards=rewards.filter(x=>x.id!==item.id);persistRewards();};row.append(del);ledger.append(row);}
 }
-function persistRewards(){try{localStorage.setItem(rewardKey,JSON.stringify(rewards));$('notice').textContent='Reward ledger saved locally.';}catch{$('notice').textContent='Unable to save reward ledger.';}renderRewards();}
+function persistRewards(){logActivity('Reward ledger changed');try{localStorage.setItem(rewardKey,JSON.stringify(rewards));$('notice').textContent='Reward ledger saved locally.';}catch{$('notice').textContent='Unable to save reward ledger.';}renderRewards();}
 $('reward').onsubmit=e=>{e.preventDefault();const p=data.find(x=>x.slug===$('reward-platform').value),amount=Number($('amount').value);if(!p||!Number.isFinite(amount)||amount<0)return;rewards.push({id:Date.now(),name:p.name,amount,currency:$('currency').value,status:$('reward-status').value,date:new Date().toISOString().slice(0,10)});persistRewards();$('amount').value='';};
 renderRewards();
+
+mountActivityLog();
