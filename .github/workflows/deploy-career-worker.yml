@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/deploy-career-worker.yml'
       - 'cloudflare/**'
+      - 'referrals/**'
+      - 'tests/referrals.test.mjs'
+      - 'tests/referral-worker.test.mjs'
       - 'tests/career-worker.test.mjs'
 permissions:
   contents: read
