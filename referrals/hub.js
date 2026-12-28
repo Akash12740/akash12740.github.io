@@ -20,3 +20,14 @@ $('export').onclick=()=>{const blob=new Blob(['export const platforms = '+JSON.s
 categories();render();
 async function loadStats(){try{const r=await fetch(worker+'/referrals/stats',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();stats=await r.json();online=true;render();const total=stats.clicks.reduce((s,x)=>s+Number(x.clicks),0);$('stats').textContent='Recorded clicks: '+total+' · '+stats.clicks.map(x=>x.slug+': '+x.clicks).join(' | ');}catch{$('stats').textContent='Shared analytics unavailable; direct links remain available.';}}
 loadStats();
+
+const rewardKey='akash-referral-rewards-v1';
+let rewards=[];try{rewards=JSON.parse(localStorage.getItem(rewardKey))||[];}catch{}
+function renderRewards(){
+ const select=$('reward-platform');select.replaceChildren(...data.map(p=>new Option(p.name,p.slug)));
+ const ledger=$('ledger');ledger.replaceChildren();
+ for(const item of rewards){const row=el('p',item.name+' · '+item.amount+' '+item.currency+' · '+item.status+' · '+item.date+' ');const del=el('button','Remove');del.onclick=()=>{rewards=rewards.filter(x=>x.id!==item.id);persistRewards();};row.append(del);ledger.append(row);}
+}
+function persistRewards(){try{localStorage.setItem(rewardKey,JSON.stringify(rewards));$('notice').textContent='Reward ledger saved locally.';}catch{$('notice').textContent='Unable to save reward ledger.';}renderRewards();}
+$('reward').onsubmit=e=>{e.preventDefault();const p=data.find(x=>x.slug===$('reward-platform').value),amount=Number($('amount').value);if(!p||!Number.isFinite(amount)||amount<0)return;rewards.push({id:Date.now(),name:p.name,amount,currency:$('currency').value,status:$('reward-status').value,date:new Date().toISOString().slice(0,10)});persistRewards();$('amount').value='';};
+renderRewards();
