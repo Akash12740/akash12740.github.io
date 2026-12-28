@@ -1,3 +1,4 @@
+import { referralFetch, referralScheduled } from './referral-worker.mjs';
 // Public job-feed worker. Never stores personal data or sends applications.
 export function normalize(rows) {
   if (!Array.isArray(rows)) throw Error('Invalid feed');
@@ -22,9 +23,10 @@ export async function refresh(env) {
   return jobs.length;
 }
 export default {
-  async scheduled(event,env,ctx) { ctx.waitUntil(refresh(env)); },
+  async scheduled(event,env,ctx) { ctx.waitUntil(Promise.allSettled([refresh(env),referralScheduled(env)])); },
   async fetch(request,env) {
     const path=new URL(request.url).pathname;
+    if(path.startsWith('/referrals/')) return referralFetch(request,env);
     if(request.method!=='GET') return new Response('Method not allowed',{status:405});
     if(path==='/health') return Response.json({service:'akash-career-feed',status:'running'});
     if(path!=='/feed') return new Response('Not found',{status:404});
