@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS referral_clicks (day TEXT NOT NULL, slug TEXT NOT NULL, clicks INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day,slug));
+CREATE TABLE IF NOT EXISTS referral_checks (slug TEXT PRIMARY KEY, checked_at TEXT NOT NULL, status TEXT NOT NULL);
