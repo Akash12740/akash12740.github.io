@@ -142,7 +142,6 @@ function copyLinkedInPost(id) {
 
 function renderBlogArchive(topic, query) {
   const fullContainer = document.getElementById('all-blogs-list');
-  const tocContainer = document.getElementById('blog-toc');
   if (!fullContainer) return;
   const q = (query || '').toLowerCase();
   const filtered = ALL_POSTS.filter(p => {
@@ -150,10 +149,6 @@ function renderBlogArchive(topic, query) {
     const matchQuery = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q);
     return matchTopic && matchQuery;
   });
-
-  if (tocContainer) {
-    tocContainer.innerHTML = filtered.map(p => `<a href="#${p.id}" style="color:var(--accent); text-decoration:none; font-size:0.82rem; display:block; margin-bottom:0.35rem;">→ ${p.title}</a>`).join('');
-  }
 
   fullContainer.innerHTML = filtered.map(p => `
     <article id="${p.id}" class="card" style="margin-bottom:1.65rem;">
